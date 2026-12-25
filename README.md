@@ -1,25 +1,39 @@
-# ServiceNow NOC Automation Project
+# ServiceNow NOC Automation
 
-Governance, SLA Management & Process Automation
-**Date:** March 11, 2026
+ITIL-aligned incident management for a simulated Network Operations Centre, built on a ServiceNow Personal Developer Instance (March 2026).
 
-### **Objective**
-To transform the basic incident logging system into a professional, ITIL-aligned NOC management platform. The focus was on implementing accountability (SLAs), data integrity (UI Policies), and automated communication.
+The aim was to take out-of-the-box incident logging and add the three things a real NOC depends on: **accountability** (SLAs), **data quality** (mandatory resolution details) and **fast communication** (automatic alerts for critical incidents).
 
-### **Technical Implementations**
-* **SLA Governance:** Configured a custom **2-hour Resolution SLA** for P1 Critical incidents to track response times.
-* **Data Quality Control:** Developed **UI Policies** to prevent incidents from being "Resolved" without a Resolution Code and Resolution Notes.
-* **Notification Engine:** Built an automated alert system to notify the Network Support team immediately upon the creation of a Critical incident.### **Evidence of Implementation**
-#### **1. SLA Performance Tracking**
-This screenshot demonstrates the active 2-hour countdown timer linked to our P1 NOC simulation.
+## What I built
 
-<img width="1607" height="272" alt="image" src="https://github.com/user-attachments/assets/2ccf04d9-1e3a-4a8e-a856-b6e8fdef3143" />
+| Area | Implementation | Why it matters in a NOC |
+|---|---|---|
+| SLA governance | Custom SLA definition **"NOC P1 Resolution - 2 Hours"** that starts when a P1 (Critical) incident is created | Every critical outage has a visible resolution deadline |
+| Data quality | **UI Policy** that makes *Resolution code* and *Resolution notes* mandatory before an incident can be set to Resolved | Closed tickets always say what was wrong and how it was fixed, which feeds problem management and shift handover |
+| Notifications | **Email notification** to the Network Support team as soon as a Critical incident is created | Engineers hear about a P1 immediately instead of finding it in a queue |
 
-#### **2. Mandatory Field Enforcement**
-This screenshot shows the UI Policy in action, blocking a "Resolve" attempt because the engineer failed to provide mandatory resolution details.
+## Evidence
 
-<img width="1633" height="735" alt="image" src="https://github.com/user-attachments/assets/37d47e25-8992-41ad-a61a-a0d1c266596c" />
+### 1. P1 SLA timer running
 
+Test incident INC0010005 ("NOC Simulation: Backbone Fiber Cut - Site Offline") with the custom 2-hour NOC SLA attached and counting down, alongside the default Priority 1 SLA.
 
-### **Technical Artifacts**
-* **Update Set:** `ServiceNow_NOC_Automation_Day2.xml` (Included in repository)
+![P1 SLA countdown](screenshots/sla-p1-countdown.png)
+
+### 2. Resolve blocked without resolution details
+
+Trying to set the same incident to Resolved with empty resolution fields is blocked by the UI Policy.
+
+![UI Policy blocking resolve](screenshots/ui-policy-resolve-blocked.png)
+
+## Skills demonstrated
+
+ServiceNow ITSM · Incident Management · SLA definitions · UI Policies · Notifications · ITIL v4 incident lifecycle · P1–P4 prioritisation (impact × urgency)
+
+## Try it yourself
+
+1. Request a free Personal Developer Instance at [developer.servicenow.com](https://developer.servicenow.com).
+2. **SLA:** Service Level Management → SLA Definitions → New. Table *Incident*, duration 2 hours, start condition *Priority is 1 - Critical*.
+3. **UI Policy:** System UI → UI Policies → New on *Incident*. Condition *State is Resolved*; UI Policy Actions make *Resolution code* and *Resolution notes* mandatory.
+4. **Notification:** System Notification → Email → Notifications → New on *Incident*. Send when a record is inserted with *Priority is 1 - Critical*, recipient the Network Support group.
+5. Create a P1 test incident and check the Task SLAs tab and the resolve behaviour.
